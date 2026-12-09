@@ -56,6 +56,10 @@ def main() -> None:
     assert 1 <= len(text.encode("utf-8")) <= 160, "entry must be 1-160 characters"
     assert f"${TARGET_USD:.2f}" in text, "entry must name the exact price"
     assert DAY in text and CATALYST in text, "entry must name the day and catalyst"
+    assert TARGET_USD > BREAKOUT_LEVEL_USD > ANCHOR_PRICE_USD, (
+        "bullish call must be internally consistent: target above "
+        "the breakout level, breakout above today's anchor price"
+    )
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(text)
